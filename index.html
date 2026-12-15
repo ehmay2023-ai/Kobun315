@@ -24,6 +24,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:720px;margin:auto
 .rankrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.rankrow:last-child{border-bottom:0}.ranknum{width:28px;text-align:center;font-weight:900;color:#778197}.rankname{flex:1}.rankrate{font-weight:900}footer{text-align:center;color:#8993a7;font-size:10px;padding:18px}
 @media(min-width:600px){.main{padding:0 18px}.modes{grid-template-columns:repeat(4,1fr)}.mode{min-height:120px}.hero h1{font-size:34px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="app">
@@ -32,17 +33,114 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:720px;margin:auto
 <div class="hero"><h1>古文単語、<br>「わかる」から「解ける」へ。</h1><p>315語・ジャンル別・紛らわしい4択・間違い復習</p></div>
 </header>
 <main class="main" id="appMain"></main>
-<footer>古文315 Quiz · 成績・間違いストックはこの端末に保存</footer>
+<footer>古文315 Quiz · クイズ記録は端末保存／ランキングはクラウド保存</footer>
 </div>
 <script>
 const DATA=[{"id":1,"word":"見る","meaning":"思う、関係を結ぶ、面倒を見る","cat":"動詞"},{"id":2,"word":"見す","meaning":"結婚させる","cat":"動詞"},{"id":3,"word":"見ゆ","meaning":"見える、思われる、見せる、結婚する","cat":"動詞"},{"id":4,"word":"かいまみる（垣間見る）","meaning":"のぞき見る","cat":"動詞"},{"id":5,"word":"よばふ（呼ばぶ）","meaning":"呼び続ける、求婚する","cat":"動詞"},{"id":6,"word":"好く","meaning":"風流を好む","cat":"動詞"},{"id":7,"word":"わたる（渡る）","meaning":"通る、いらっしゃる、〜続ける、一面に","cat":"動詞"},{"id":8,"word":"ありく（歩く）","meaning":"出歩く、〜し回る、〜続ける","cat":"動詞"},{"id":9,"word":"おこなふ（行う）","meaning":"仏道修行をする","cat":"動詞"},{"id":10,"word":"なやむ（悩む）","meaning":"病気になる","cat":"動詞"},{"id":11,"word":"おこたる（怠る）","meaning":"病気が治る","cat":"動詞"},{"id":12,"word":"おくる（後る、遅る）","meaning":"先立たれる","cat":"動詞"},{"id":13,"word":"ながむ（眺む、詠む）","meaning":"物思いに沈む、口ずさむ","cat":"動詞"},{"id":14,"word":"ときめく（時めく）","meaning":"寵愛を受ける、栄える","cat":"動詞"},{"id":15,"word":"かしづく","meaning":"大切に育てる、大切に世話をする","cat":"動詞"},{"id":16,"word":"めづ（愛づ）","meaning":"愛する、感嘆する","cat":"動詞"},{"id":17,"word":"おどろく（驚く）","meaning":"目を覚ます、気づく","cat":"動詞"},{"id":18,"word":"こうず（困ず）","meaning":"疲れる","cat":"動詞"},{"id":19,"word":"おぼゆ（覚ゆ）","meaning":"思われる、思い出される、似る","cat":"動詞"},{"id":20,"word":"聞こゆ","meaning":"聞こえる、評判になる、分かる","cat":"動詞"},{"id":21,"word":"まもる、まぼる（守る）","meaning":"見つめる","cat":"動詞"},{"id":22,"word":"たのむ（頼む）","meaning":"あてにする、あてにされる","cat":"動詞"},{"id":23,"word":"かづく（被く）","meaning":"かぶる、いただく、与える","cat":"動詞"},{"id":24,"word":"ののしる","meaning":"大声で騒ぐ、評判になる、羽振りをきかす","cat":"動詞"},{"id":25,"word":"やる（遣る）","meaning":"送る、〜しきれない","cat":"動詞"},{"id":26,"word":"いらふ（答ふ）","meaning":"答える","cat":"動詞"},{"id":27,"word":"にほふ（匂ふ）","meaning":"美しく映える","cat":"動詞"},{"id":28,"word":"あきらむ（明らむ）","meaning":"明らかにする","cat":"動詞"},{"id":29,"word":"ねんず（念ず）","meaning":"がまんする","cat":"動詞"},{"id":30,"word":"まうく（設く）","meaning":"用意する","cat":"動詞"},{"id":31,"word":"ゐる（居る、率る）","meaning":"座る、〜ている、連れる","cat":"動詞"},{"id":32,"word":"具す","meaning":"伴う、連れる、添える","cat":"動詞"},{"id":33,"word":"経","meaning":"たつ、通る","cat":"動詞"},{"id":34,"word":"さる（避る、去る）","meaning":"避ける、なる","cat":"動詞"},{"id":35,"word":"ものす（物す）","meaning":"する、いらっしゃる","cat":"動詞"},{"id":36,"word":"ならふ（慣らふ、馴らふ）","meaning":"慣れる、なじむ","cat":"動詞"},{"id":37,"word":"しのぶ（忍ぶ、偲ぶ）","meaning":"がまんする、人目につかないようにする、思い出す","cat":"動詞"},{"id":38,"word":"わぶ（侘ぶ）","meaning":"困る、〜かねる","cat":"動詞"},{"id":39,"word":"をかし","meaning":"すばらしい、滑稽だ","cat":"形容詞・形容動詞"},{"id":40,"word":"よろし","meaning":"悪くはない、普通だ","cat":"形容詞・形容動詞"},{"id":41,"word":"ありがたし","meaning":"めったにない、すばらしい","cat":"形容詞・形容動詞"},{"id":42,"word":"つきづきし（付き付きし）","meaning":"似つかわしい","cat":"形容詞・形容動詞"},{"id":43,"word":"なまめかし","meaning":"上品だ、若々しい","cat":"形容詞・形容動詞"},{"id":44,"word":"めでたし","meaning":"すばらしい","cat":"形容詞・形容動詞"},{"id":45,"word":"うるはし","meaning":"きちんとしている、美しい","cat":"形容詞・形容動詞"},{"id":46,"word":"やむごとなし","meaning":"高貴だ、並々でない","cat":"形容詞・形容動詞"},{"id":47,"word":"おとな（大人し）","meaning":"思慮分別がある、主だっている","cat":"形容詞・形容動詞"},{"id":48,"word":"ゆかし","meaning":"見たい、聞きたい、知りたい、心ひかれる","cat":"形容詞・形容動詞"},{"id":49,"word":"なつかし","meaning":"親しみ深い","cat":"形容詞・形容動詞"},{"id":50,"word":"はづかし（恥づかし）","meaning":"立派だ","cat":"形容詞・形容動詞"},{"id":51,"word":"こころにくし","meaning":"奥ゆかしい","cat":"形容詞・形容動詞"},{"id":52,"word":"うつくし（美し）","meaning":"かわいい","cat":"形容詞・形容動詞"},{"id":53,"word":"かなし","meaning":"いとしい","cat":"形容詞・形容動詞"},{"id":54,"word":"うらたし","meaning":"かわいい","cat":"形容詞・形容動詞"},{"id":55,"word":"めやすし（目安し）","meaning":"感じがよい","cat":"形容詞・形容動詞"},{"id":56,"word":"あやし（怪し、賤し）","meaning":"不思議だ、身分が低い、粗末だ","cat":"形容詞・形容動詞"},{"id":57,"word":"さうざうし","meaning":"物足りない","cat":"形容詞・形容動詞"},{"id":58,"word":"つれなし","meaning":"平然としている、冷淡だ","cat":"形容詞・形容動詞"},{"id":59,"word":"なめし","meaning":"無礼だ","cat":"形容詞・形容動詞"},{"id":60,"word":"おどろおどろし","meaning":"大げさだ、気味が悪い","cat":"形容詞・形容動詞"},{"id":61,"word":"憂し","meaning":"つらい、いやだ","cat":"形容詞・形容動詞"},{"id":62,"word":"むつかし","meaning":"うっとうしい、気味が悪い","cat":"形容詞・形容動詞"},{"id":63,"word":"すさまじ","meaning":"興ざめだ、殺風景だ","cat":"形容詞・形容動詞"},{"id":64,"word":"びんなし（便無し）","meaning":"不都合だ、気の毒だ","cat":"形容詞・形容動詞"},{"id":65,"word":"いとほし","meaning":"気の毒だ","cat":"形容詞・形容動詞"},{"id":66,"word":"いはけなし","meaning":"子どもっぽい","cat":"形容詞・形容動詞"},{"id":67,"word":"つらし","meaning":"薄情だ","cat":"形容詞・形容動詞"},{"id":68,"word":"ところせし（所狭し）","meaning":"窮屈だ","cat":"形容詞・形容動詞"},{"id":69,"word":"うしろめたし","meaning":"気がかりだ","cat":"形容詞・形容動詞"},{"id":70,"word":"かたはらいたし","meaning":"きまり悪い、苦々しい、気の毒だ","cat":"形容詞・形容動詞"},{"id":71,"word":"わりなし","meaning":"ひどい、どうしようもない、苦しい","cat":"形容詞・形容動詞"},{"id":72,"word":"本意なし","meaning":"残念だ","cat":"形容詞・形容動詞"},{"id":73,"word":"あさまし","meaning":"驚くほどだ、あきれるほどだ、情けない","cat":"形容詞・形容動詞"},{"id":74,"word":"めざまし","meaning":"きにくわない、すばらしい","cat":"形容詞・形容動詞"},{"id":75,"word":"いみじ","meaning":"すばらしい、ひどい、とても","cat":"形容詞・形容動詞"},{"id":76,"word":"ゆゆし","meaning":"不吉だ、すばらしい、はなはだしく","cat":"形容詞・形容動詞"},{"id":77,"word":"やさし","meaning":"優美だ、上品だ、殊勝だ","cat":"形容詞・形容動詞"},{"id":78,"word":"しるし（著し）","meaning":"はっきりと分かる、〜のとおりに","cat":"形容詞・形容動詞"},{"id":79,"word":"とし（疾し）","meaning":"早い","cat":"形容詞・形容動詞"},{"id":80,"word":"ゆくりなし","meaning":"突然だ、不意だ","cat":"形容詞・形容動詞"},{"id":81,"word":"おぼつかなし","meaning":"はっきりしない、気がかりだ、待ち遠しい","cat":"形容詞・形容動詞"},{"id":82,"word":"心もとなし","meaning":"かすかだ、不安だ、じれったい","cat":"形容詞・形容動詞"},{"id":83,"word":"あはれなり","meaning":"しみじみと心に深く感じられる","cat":"形容詞・形容動詞"},{"id":84,"word":"つれづれなり（徒然なり）","meaning":"退屈である、ものさびしい","cat":"形容詞・形容動詞"},{"id":85,"word":"すずろなり（漫ろなり）","meaning":"わけもない、思いがけない、むやみやたらだ","cat":"形容詞・形容動詞"},{"id":86,"word":"まめなり、まめやかなり","meaning":"まじめである、実用的である","cat":"形容詞・形容動詞"},{"id":87,"word":"あだなり（徒なり）","meaning":"はかない、浮気だ","cat":"形容詞・形容動詞"},{"id":88,"word":"いたづらなり（徒らなり）","meaning":"役に立たない、むなしい","cat":"形容詞・形容動詞"},{"id":89,"word":"優なり","meaning":"優れている、優雅である","cat":"形容詞・形容動詞"},{"id":90,"word":"あてなり（貴なり）","meaning":"高貴である、上品である","cat":"形容詞・形容動詞"},{"id":91,"word":"あからさまなり","meaning":"ほんのちょっと","cat":"形容詞・形容動詞"},{"id":92,"word":"みそかなり（密かなり）","meaning":"ひそかに","cat":"副詞・連語"},{"id":93,"word":"おろかなり（疎かなり）","meaning":"いい加減だ、並ひととおりだ、言い尽くせない","cat":"形容詞・形容動詞"},{"id":94,"word":"をこなり","meaning":"愚かだ、ばかばかしい","cat":"形容詞・形容動詞"},{"id":95,"word":"むげなり（無下なり）","meaning":"ひどい、ひどく","cat":"形容詞・形容動詞"},{"id":96,"word":"なかなかなり","meaning":"中途半端だ、かえってないほうがましだ","cat":"形容詞・形容動詞"},{"id":97,"word":"手","meaning":"字、演奏法","cat":"名詞"},{"id":98,"word":"文、書","meaning":"手紙、漢詩","cat":"名詞"},{"id":99,"word":"消息","meaning":"手紙、訪問の申し入れ","cat":"名詞"},{"id":100,"word":"あそび（遊び）","meaning":"管弦の遊び","cat":"名詞"},{"id":101,"word":"うへ","meaning":"帝、奥様","cat":"宮中語"},{"id":102,"word":"おほやけ（公）","meaning":"朝廷、帝","cat":"宮中語"},{"id":103,"word":"うち","meaning":"宮中、帝","cat":"宮中語"},{"id":104,"word":"御前","meaning":"お側","cat":"宮中語"},{"id":105,"word":"みゆき","meaning":"お出まし","cat":"宮中語"},{"id":106,"word":"たより","meaning":"よりどころ、つて、よい機会","cat":"名詞"},{"id":107,"word":"物語","meaning":"世間話","cat":"名詞"},{"id":108,"word":"ためし","meaning":"先例","cat":"名詞"},{"id":109,"word":"いそぎ","meaning":"準備","cat":"名詞"},{"id":110,"word":"用意","meaning":"気配り","cat":"名詞"},{"id":111,"word":"かたち","meaning":"容貌","cat":"名詞"},{"id":112,"word":"かげ","meaning":"光、姿","cat":"名詞"},{"id":113,"word":"けしき","meaning":"様子、機嫌、意向","cat":"名詞"},{"id":114,"word":"こころざし","meaning":"愛情、お礼の贈り物","cat":"名詞"},{"id":115,"word":"本意","meaning":"かねてからの願い","cat":"名詞"},{"id":116,"word":"こと","meaning":"言葉、和歌","cat":"名詞"},{"id":117,"word":"わざ","meaning":"こと、葬儀","cat":"名詞"},{"id":118,"word":"よろづ","meaning":"さまざま、何ごとにつけても","cat":"名詞"},{"id":119,"word":"ことわり","meaning":"道理","cat":"名詞"},{"id":120,"word":"ひがごと","meaning":"間違い","cat":"名詞"},{"id":121,"word":"そらごと","meaning":"嘘","cat":"名詞"},{"id":122,"word":"しるし","meaning":"効き目、ご利益、きざし","cat":"名詞"},{"id":123,"word":"料","meaning":"ため","cat":"名詞"},{"id":124,"word":"禄","meaning":"ほうび","cat":"名詞"},{"id":125,"word":"としごろ","meaning":"長年","cat":"名詞"},{"id":126,"word":"つとめて","meaning":"早朝、翌朝","cat":"副詞・連語"},{"id":127,"word":"世","meaning":"男女の仲","cat":"名詞"},{"id":128,"word":"いかで","meaning":"どうして、なんとかして","cat":"副詞・連語"},{"id":129,"word":"いかが","meaning":"どうして、どんなにか","cat":"副詞・連語"},{"id":130,"word":"など","meaning":"どうして","cat":"副詞・連語"},{"id":131,"word":"いつしか","meaning":"いつの間にか、早く","cat":"副詞・連語"},{"id":132,"word":"おのづから","meaning":"たまたま、もしかして","cat":"副詞・連語"},{"id":133,"word":"なほ","meaning":"やはり、さらに、それでも","cat":"副詞・連語"},{"id":134,"word":"いとど","meaning":"ますます","cat":"副詞・連語"},{"id":135,"word":"げに","meaning":"本当に","cat":"副詞・連語"},{"id":136,"word":"かく","meaning":"このように","cat":"副詞・連語"},{"id":137,"word":"しか","meaning":"そのように","cat":"副詞・連語"},{"id":138,"word":"あのように","meaning":"あのように","cat":"副詞・連語"},{"id":139,"word":"と","meaning":"あのように","cat":"副詞・連語"},{"id":140,"word":"やがて","meaning":"そのまま、すぐに","cat":"副詞・連語"},{"id":141,"word":"すなはち","meaning":"すぐに","cat":"副詞・連語"},{"id":142,"word":"やうやう","meaning":"しだいに","cat":"副詞・連語"},{"id":143,"word":"やをら","meaning":"そっと","cat":"副詞・連語"},{"id":144,"word":"なかなか","meaning":"かえって","cat":"副詞・連語"},{"id":145,"word":"さすがに","meaning":"そうはいってもやはり、なんといってもやはり","cat":"副詞・連語"},{"id":146,"word":"かたみに","meaning":"互いに","cat":"副詞・連語"},{"id":147,"word":"うたて","meaning":"いやな感じに、異様に怪しく","cat":"副詞・連語"},{"id":148,"word":"なべて","meaning":"一般に、並ひととおり","cat":"副詞・連語"},{"id":149,"word":"わざと","meaning":"わざわざ、特に、正式な","cat":"副詞・連語"},{"id":150,"word":"あまた","meaning":"たくさん","cat":"副詞・連語"},{"id":151,"word":"ここら","meaning":"たくさん、たいそう","cat":"副詞・連語"},{"id":152,"word":"え","meaning":"ことができない","cat":"副詞・連語"},{"id":153,"word":"な〜そ","meaning":"〜するな、〜してはならない","cat":"副詞・連語"},{"id":154,"word":"おほかた","meaning":"まったく","cat":"副詞・連語"},{"id":155,"word":"さらに","meaning":"まったく、実に","cat":"副詞・連語"},{"id":156,"word":"世に","meaning":"まったく、実に","cat":"副詞・連語"},{"id":157,"word":"たえて","meaning":"まったく","cat":"副詞・連語"},{"id":158,"word":"つゆ","meaning":"少しも","cat":"副詞・連語"},{"id":159,"word":"ゆめ","meaning":"決して","cat":"副詞・連語"},{"id":160,"word":"つやつや","meaning":"まったく","cat":"副詞・連語"},{"id":161,"word":"をさをさ","meaning":"ほとんど","cat":"副詞・連語"},{"id":162,"word":"よも","meaning":"まさか","cat":"副詞・連語"},{"id":163,"word":"あなかしこ","meaning":"決して","cat":"副詞・連語"},{"id":164,"word":"ためらふ","meaning":"気持ちを静める","cat":"動詞"},{"id":165,"word":"やすらふ","meaning":"ためらう","cat":"動詞"},{"id":166,"word":"かたらふ","meaning":"語り合う","cat":"動詞"},{"id":167,"word":"住む","meaning":"通う","cat":"動詞"},{"id":168,"word":"やむ","meaning":"終わる","cat":"動詞"},{"id":169,"word":"うつろふ","meaning":"色あせる","cat":"動詞"},{"id":170,"word":"見出だす","meaning":"外を見る","cat":"動詞"},{"id":171,"word":"もてなす","meaning":"振る舞う","cat":"動詞"},{"id":172,"word":"あつかふ","meaning":"面倒を見る","cat":"動詞"},{"id":173,"word":"あくがる","meaning":"さまよいでる","cat":"動詞"},{"id":174,"word":"あふ","meaning":"結婚する","cat":"動詞"},{"id":175,"word":"しほたる","meaning":"涙を流す","cat":"動詞"},{"id":176,"word":"かきくらす","meaning":"空を暗くする","cat":"動詞"},{"id":177,"word":"まどふ","meaning":"迷う","cat":"動詞"},{"id":178,"word":"たばかる","meaning":"工夫する","cat":"動詞"},{"id":179,"word":"すさぶ","meaning":"興じる","cat":"動詞"},{"id":180,"word":"すまふ","meaning":"抵抗する","cat":"動詞"},{"id":181,"word":"まねぶ","meaning":"まねる","cat":"動詞"},{"id":182,"word":"ねぶ","meaning":"年をとる","cat":"動詞"},{"id":183,"word":"おきつ","meaning":"決めておく","cat":"動詞"},{"id":184,"word":"うれふ","meaning":"訴える","cat":"動詞"},{"id":185,"word":"むすぶ","meaning":"できる","cat":"動詞"},{"id":186,"word":"とぶらふ","meaning":"弔う","cat":"動詞"},{"id":187,"word":"やつす","meaning":"質素にする","cat":"動詞"},{"id":188,"word":"さはる","meaning":"差し支える","cat":"動詞"},{"id":189,"word":"かしこまる","meaning":"恐縮する","cat":"動詞"},{"id":190,"word":"かこつ","meaning":"嘆く","cat":"動詞"},{"id":191,"word":"わく","meaning":"理解する","cat":"動詞"},{"id":192,"word":"つつむ","meaning":"遠慮する","cat":"動詞"},{"id":193,"word":"あらまほし","meaning":"望ましい","cat":"形容詞・形容動詞"},{"id":194,"word":"らうらうじ","meaning":"巧みだ","cat":"形容詞・形容動詞"},{"id":195,"word":"うるせし","meaning":"賢い","cat":"形容詞・形容動詞"},{"id":196,"word":"はかばかし","meaning":"しっかりしている","cat":"形容詞・形容動詞"},{"id":197,"word":"をさをさし","meaning":"しっかりしている","cat":"形容詞・形容動詞"},{"id":198,"word":"さうなし","meaning":"比べるものがない","cat":"形容詞・形容動詞"},{"id":199,"word":"くまなし","meaning":"陰がない","cat":"形容詞・形容動詞"},{"id":200,"word":"ずちなし","meaning":"どうしようもない","cat":"形容詞・形容動詞"},{"id":201,"word":"さがなし","meaning":"意地が悪い","cat":"形容詞・形容動詞"},{"id":202,"word":"あいなし","meaning":"つまらない","cat":"形容詞・形容動詞"},{"id":203,"word":"まさなし","meaning":"よくない","cat":"形容詞・形容動詞"},{"id":204,"word":"はかなし","meaning":"頼りない","cat":"形容詞・形容動詞"},{"id":205,"word":"こころづきなし","meaning":"きにくわない","cat":"形容詞・形容動詞"},{"id":206,"word":"あへなし","meaning":"落胆している","cat":"形容詞・形容動詞"},{"id":207,"word":"おほけなし","meaning":"身のほど知らずだ","cat":"形容詞・形容動詞"},{"id":208,"word":"よしなし","meaning":"つまらない","cat":"形容詞・形容動詞"},{"id":209,"word":"はしたなし","meaning":"きまり悪い","cat":"形容詞・形容動詞"},{"id":210,"word":"しどけなし","meaning":"怠慢だ","cat":"形容詞・形容動詞"},{"id":211,"word":"いぎたなし","meaning":"寝坊だ","cat":"形容詞・形容動詞"},{"id":212,"word":"ひとわろし","meaning":"みっともない","cat":"形容詞・形容動詞"},{"id":213,"word":"いぶせし","meaning":"うっとうしい","cat":"形容詞・形容動詞"},{"id":214,"word":"くちをし","meaning":"残念だ","cat":"形容詞・形容動詞"},{"id":215,"word":"あたらし","meaning":"もったいない","cat":"形容詞・形容動詞"},{"id":216,"word":"ねたし","meaning":"くやしい","cat":"形容詞・形容動詞"},{"id":217,"word":"こちたし","meaning":"うるさい","cat":"形容詞・形容動詞"},{"id":218,"word":"けし","meaning":"異様だ","cat":"形容詞・形容動詞"},{"id":219,"word":"わびし","meaning":"苦しい","cat":"形容詞・形容動詞"},{"id":220,"word":"こころぐるし","meaning":"気の毒だ","cat":"形容詞・形容動詞"},{"id":221,"word":"まだし","meaning":"まだ早い","cat":"形容詞・形容動詞"},{"id":222,"word":"さかし","meaning":"優れている","cat":"形容詞・形容動詞"},{"id":223,"word":"まばゆし","meaning":"まぶしい","cat":"形容詞・形容動詞"},{"id":224,"word":"かたじけなし","meaning":"おそれ多い","cat":"形容詞・形容動詞"},{"id":225,"word":"かしこし","meaning":"おそれ多い","cat":"形容詞・形容動詞"},{"id":226,"word":"しげし","meaning":"多い","cat":"形容詞・形容動詞"},{"id":227,"word":"すごし","meaning":"気味が悪い","cat":"形容詞・形容動詞"},{"id":228,"word":"いたし","meaning":"すばらしい","cat":"形容詞・形容動詞"},{"id":229,"word":"おぼろけなり","meaning":"並ひととおりだ","cat":"形容詞・形容動詞"},{"id":230,"word":"なのめなり","meaning":"並ひととおりだ","cat":"形容詞・形容動詞"},{"id":231,"word":"清らなり","meaning":"清らかで美しい","cat":"形容詞・形容動詞"},{"id":232,"word":"まほなり","meaning":"完全である","cat":"形容詞・形容動詞"},{"id":233,"word":"あらはなり","meaning":"まる見えである","cat":"形容詞・形容動詞"},{"id":234,"word":"あながちなり","meaning":"強引だ","cat":"形容詞・形容動詞"},{"id":235,"word":"せちなり","meaning":"切実である","cat":"形容詞・形容動詞"},{"id":236,"word":"とみなり","meaning":"急だ","cat":"形容詞・形容動詞"},{"id":237,"word":"うちつけなり","meaning":"にわかだ","cat":"形容詞・形容動詞"},{"id":238,"word":"さらなり","meaning":"言うまでもない","cat":"形容詞・形容動詞"},{"id":239,"word":"ねんごろなり","meaning":"心を込めている","cat":"形容詞・形容動詞"},{"id":240,"word":"おほらかなり","meaning":"おっとりしている","cat":"形容詞・形容動詞"},{"id":241,"word":"あやにくなり","meaning":"意地が悪い","cat":"形容詞・形容動詞"},{"id":242,"word":"おぼえ","meaning":"評判","cat":"名詞"},{"id":243,"word":"ひま","meaning":"すき間","cat":"名詞"},{"id":244,"word":"いとま","meaning":"ひま","cat":"名詞"},{"id":245,"word":"才","meaning":"才能","cat":"名詞"},{"id":246,"word":"よろこび","meaning":"お礼","cat":"名詞"},{"id":247,"word":"こころばへ","meaning":"気だて","cat":"名詞"},{"id":248,"word":"こころづくし","meaning":"物思いをすること","cat":"名詞"},{"id":249,"word":"そこ","meaning":"あなた","cat":"名詞"},{"id":250,"word":"ここ","meaning":"このわたし","cat":"名詞"},{"id":251,"word":"かれ","meaning":"あの人","cat":"名詞"},{"id":252,"word":"それ","meaning":"その人","cat":"名詞"},{"id":253,"word":"これ","meaning":"このわたし","cat":"名詞"},{"id":254,"word":"あなた","meaning":"向こう","cat":"名詞"},{"id":255,"word":"そなた","meaning":"あなた","cat":"名詞"},{"id":256,"word":"こなた","meaning":"このわたし","cat":"名詞"},{"id":257,"word":"そのかみ","meaning":"その当時","cat":"名詞"},{"id":258,"word":"せうと","meaning":"兄","cat":"名詞"},{"id":259,"word":"おとうと","meaning":"妹","cat":"名詞"},{"id":260,"word":"きも","meaning":"いとしいあなた","cat":"名詞"},{"id":261,"word":"つま","meaning":"夫","cat":"名詞"},{"id":262,"word":"はらから","meaning":"兄弟","cat":"名詞"},{"id":263,"word":"かたへ","meaning":"半分、傍ら、仲間","cat":"名詞"},{"id":264,"word":"ほど","meaning":"ころ、広さ、身分、様子","cat":"名詞"},{"id":265,"word":"かぎり","meaning":"限界、極致、臨終、すべて","cat":"名詞"},{"id":266,"word":"きは","meaning":"身分","cat":"名詞"},{"id":267,"word":"ついで","meaning":"序列、機会","cat":"名詞"},{"id":268,"word":"沙汰","meaning":"評議、裁き、命令、噂","cat":"名詞"},{"id":269,"word":"とが","meaning":"欠点、罪","cat":"名詞"},{"id":270,"word":"け","meaning":"ため","cat":"名詞"},{"id":271,"word":"よし","meaning":"風情、由緒、手立て、こと","cat":"名詞"},{"id":272,"word":"やう","meaning":"様子、理由、方法、〜ことには","cat":"名詞"},{"id":273,"word":"ちぎり","meaning":"約束、宿縁","cat":"名詞"},{"id":274,"word":"ほだし","meaning":"障害となるもの","cat":"名詞"},{"id":275,"word":"あやめ","meaning":"道理","cat":"名詞"},{"id":276,"word":"うつつ","meaning":"現実、正気","cat":"名詞"},{"id":277,"word":"あるじ","meaning":"もてなし","cat":"名詞"},{"id":278,"word":"ふるさと","meaning":"なじみの土地、わが家","cat":"名詞"},{"id":279,"word":"さて","meaning":"そのまま、そのほか","cat":"副詞・連語"},{"id":280,"word":"さながら","meaning":"そのまま、すべて","cat":"副詞・連語"},{"id":281,"word":"いま","meaning":"すぐに、もう","cat":"副詞・連語"},{"id":282,"word":"せめて","meaning":"強いて、ひどく","cat":"副詞・連語"},{"id":283,"word":"むべ・うべ","meaning":"なるほど","cat":"副詞・連語"},{"id":284,"word":"かつ","meaning":"一方では、すぐに","cat":"副詞・連語"},{"id":285,"word":"ひねもす","meaning":"一日中","cat":"副詞・連語"},{"id":286,"word":"かまへて","meaning":"決して、なんとかして","cat":"副詞・連語"},{"id":287,"word":"あへて","meaning":"まったく、決して","cat":"副詞・連語"},{"id":288,"word":"かけて（も）","meaning":"まったく、決して","cat":"副詞・連語"},{"id":289,"word":"さだめて","meaning":"きっと","cat":"副詞・連語"},{"id":290,"word":"のたまふ、のたまはす","meaning":"おっしゃる","cat":"敬語"},{"id":291,"word":"仰す","meaning":"おっしゃる","cat":"敬語"},{"id":292,"word":"聞こゆ、聞こえさす","meaning":"申し上げる、（お）〜申し上げる","cat":"敬語"},{"id":293,"word":"申す","meaning":"申し上げる、（お）〜申し上げる","cat":"敬語"},{"id":294,"word":"奏す","meaning":"申し上げる","cat":"敬語"},{"id":295,"word":"啓す","meaning":"申し上げる","cat":"敬語"},{"id":296,"word":"承る","meaning":"お受けする、お聞きする","cat":"敬語"},{"id":297,"word":"給ふ","meaning":"お与えになる、下さる、〜なさる、〜（ており）ます","cat":"敬語"},{"id":298,"word":"たまはす","meaning":"お与えになる","cat":"敬語"},{"id":299,"word":"たまはる","meaning":"いただく","cat":"敬語"},{"id":300,"word":"召す","meaning":"お呼びになる、お取り寄せになる、お召しになる、お乗りになる","cat":"敬語"},{"id":301,"word":"思す、思し召す","meaning":"お思いになる","cat":"敬語"},{"id":302,"word":"おほとのごもる","meaning":"おやすみになる","cat":"敬語"},{"id":303,"word":"さぶらふ、さうらふ","meaning":"お仕え申し上げる、あります、〜（でござい）ます","cat":"敬語"},{"id":304,"word":"はべり","meaning":"お仕え申し上げる、あります、〜（でござい）ます","cat":"敬語"},{"id":305,"word":"奉る","meaning":"差し上げる、（お）〜申し上げる、お召しになる、召し上がる、お乗りになる","cat":"敬語"},{"id":306,"word":"参らす","meaning":"差し上げる、（お）〜申し上げる","cat":"敬語"},{"id":307,"word":"まゐる、まうづ","meaning":"参上する、差し上げる、召し上がる","cat":"敬語"},{"id":308,"word":"まかる、まかづ","meaning":"退出する","cat":"敬語"},{"id":309,"word":"あそばす","meaning":"なさる","cat":"敬語"},{"id":310,"word":"つか（う）まつる","meaning":"お仕え申し上げる、申し上げる","cat":"敬語"},{"id":311,"word":"聞こし召す","meaning":"お聞きになる、召し上がる","cat":"敬語"},{"id":312,"word":"しろしめす","meaning":"知っていらっしゃる、お治めになる","cat":"敬語"},{"id":313,"word":"おはす、おはします","meaning":"いらっしゃる、〜（て）いらっしゃる","cat":"敬語"},{"id":314,"word":"います、ます、増します、いますかり","meaning":"いらっしゃる、〜（て）いらっしゃる","cat":"敬語"},{"id":315,"word":"御覧ず","meaning":"御覧になる","cat":"敬語"}];
 const CAT_ORDER=["動詞","形容詞・形容動詞","副詞・連語","名詞","宮中語","敬語"];
 const CAT_ICON={"動詞":"↗","形容詞・形容動詞":"◆","副詞・連語":"≈","名詞":"□","宮中語":"◇","敬語":"◎"};
+// Supabase: Publishable key is intended for browser use. Never put a secret/service_role key here.
+const SUPABASE_URL="https://hrripntyyypbawphjyzd.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_rvXJSRHLr3Ra9_y8KQhFCQ_nFi9xPU4";
+let supabaseClient=null, cloudUser=null, cloudStatus="接続準備中", myFriendCode="";
+
 const KEY="kobun315_premium_v4";
 let store=JSON.parse(localStorage.getItem(KEY)||"null")||{nick:"ゲスト",wrong:[],seen:0,correct:0,history:[]};
 let state={page:"home",mode:null,questions:[],idx:0,score:0,answered:false,selected:null,opts:[]};
 
 function save(){localStorage.setItem(KEY,JSON.stringify(store))}
+function makeFriendCode(){
+ return Math.random().toString(36).slice(2,6).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
+}
+async function initCloud(){
+ try{
+  if(!window.supabase){cloudStatus="通信ライブラリを読み込めません";render();return}
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  let {data:{session},error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
+  if(!session){
+   const sign=await supabaseClient.auth.signInAnonymously();
+   if(sign.error)throw sign.error;
+   session=sign.data.session;
+  }
+  cloudUser=session.user;
+  await ensureCloudProfile();
+  cloudStatus="接続済み";
+  render();
+ }catch(e){
+  console.error(e);cloudStatus="接続できません（SQL設定を確認）";render();
+ }
+}
+async function ensureCloudProfile(){
+ if(!cloudUser||!supabaseClient)return;
+ let {data,error}=await supabaseClient.from("profiles").select("id,nickname,friend_code,answered,correct").eq("id",cloudUser.id).maybeSingle();
+ if(error)throw error;
+ if(!data){
+  const code=makeFriendCode();
+  const ins=await supabaseClient.from("profiles").insert({id:cloudUser.id,nickname:store.nick||"ゲスト",friend_code:code,answered:0,correct:0}).select().single();
+  if(ins.error)throw ins.error;
+  data=ins.data;
+ }else if(!data.friend_code){
+  const code=makeFriendCode();
+  const up=await supabaseClient.from("profiles").update({friend_code:code}).eq("id",cloudUser.id);
+  if(up.error)throw up.error;
+  data.friend_code=code;
+ }
+ myFriendCode=data.friend_code||"";
+}
+async function syncNickname(){
+ if(!supabaseClient||!cloudUser)return;
+ const {error}=await supabaseClient.from("profiles").update({nickname:store.nick}).eq("id",cloudUser.id);
+ if(error)alert("ニックネームをクラウドに保存できませんでした。SQL設定を確認してください。");
+}
+async function syncQuizResult(answered,correct){
+ if(!supabaseClient||!cloudUser)return;
+ const {error}=await supabaseClient.rpc("record_quiz_result",{p_answered:answered,p_correct:correct});
+ if(error){console.error(error);alert("今回の成績をランキングに送信できませんでした。");}
+}
+async function showRanking(kind){
+ const area=document.getElementById("rankingArea");
+ if(!area)return;
+ area.innerHTML='<div class="empty">ランキングを読み込み中...</div>';
+ if(!supabaseClient||!cloudUser){area.innerHTML='<div class="empty">クラウド未接続です。ページを再読み込みしてください。</div>';return}
+ try{
+  let rows=[];
+  if(kind==="global"){
+   const r=await supabaseClient.from("profiles").select("id,nickname,friend_code,answered,correct").gt("answered",0).order("correct",{ascending:false}).limit(100);
+   if(r.error)throw r.error;
+   rows=r.data||[];
+  }else{
+   const f=await supabaseClient.from("friendships").select("friend_id").eq("user_id",cloudUser.id);
+   if(f.error)throw f.error;
+   const ids=[cloudUser.id,...(f.data||[]).map(x=>x.friend_id)];
+   const r=await supabaseClient.from("profiles").select("id,nickname,answered,correct").in("id",ids).gt("answered",0);
+   if(r.error)throw r.error;
+   rows=r.data||[];
+  }
+  rows.sort((a,b)=>{
+   const ar=a.answered? a.correct/a.answered:0, br=b.answered?b.correct/b.answered:0;
+   return br-ar || (b.correct-a.correct) || (b.answered-a.answered);
+  });
+  area.innerHTML=rows.length?rows.map((x,i)=>`<div class="rankrow"><div class="ranknum">${i+1}</div><div class="rankname">${esc(x.nickname||"ゲスト")}${x.id===cloudUser.id?' <b style="color:#4255ff">（あなた）</b>':''}<small style="display:block;color:var(--muted)">${x.correct} / ${x.answered}問正解</small></div><div class="rankrate">${Math.round(x.correct/x.answered*100)}%</div></div>`).join(""):'<div class="empty">まだランキング対象の成績がありません。</div>';
+ }catch(e){console.error(e);area.innerHTML='<div class="empty">ランキングを取得できません。SupabaseのSQL設定を確認してください。</div>'}
+}
+async function addFriend(){
+ const input=document.getElementById("friendCodeInput");
+ const code=(input?.value||"").trim().toUpperCase();
+ if(!code){alert("友達コードを入力してください。");return}
+ if(!supabaseClient||!cloudUser){alert("クラウドに接続できていません。");return}
+ try{
+  const found=await supabaseClient.from("profiles").select("id,nickname").eq("friend_code",code).maybeSingle();
+  if(found.error)throw found.error;
+  if(!found.data){alert("その友達コードは見つかりませんでした。");return}
+  if(found.data.id===cloudUser.id){alert("自分自身は追加できません。");return}
+  const ins=await supabaseClient.from("friendships").insert({user_id:cloudUser.id,friend_id:found.data.id});
+  if(ins.error && !String(ins.error.message||"").toLowerCase().includes("duplicate"))throw ins.error;
+  alert((found.data.nickname||"友達")+"を友達に追加しました！");
+  input.value="";showRanking("friends");
+ }catch(e){console.error(e);alert("友達を追加できませんでした。SQL設定を確認してください。")}
+}
+
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function catCount(c){return DATA.filter(x=>x.cat===c).length}
@@ -80,15 +178,16 @@ function answer(i){
  else if(!store.wrong.includes(q.id))store.wrong.push(q.id);
  save();render()
 }
-function next(){if(state.idx+1>=state.questions.length){finish();return}state.idx++;state.answered=false;state.selected=null;render()}
+function next(){if(state.idx+1>=state.questions.length){finish();return}state.idx++;state.answered=false;state.selected=null;state.opts=[];render()}
 function finish(){
  const total=state.questions.length,pct=Math.round(state.score/total*100);
  store.history.unshift({date:Date.now(),score:state.score,total,pct,nick:store.nick});
  store.history=store.history.slice(0,20);save();
+ syncQuizResult(total,state.score);
  state.page="result";state.result={score:state.score,total,pct};render()
 }
 function home(){state.page="home";render()}
-function setNick(){const v=document.getElementById("nickInput").value.trim();store.nick=v||"ゲスト";save();render()}
+function setNick(){const v=document.getElementById("nickInput").value.trim();store.nick=v||"ゲスト";save();syncNickname();render()}
 function resetStats(){if(confirm("この端末の成績・間違いストックをリセットしますか？")){store={nick:store.nick,wrong:[],seen:0,correct:0,history:[]};save();render()}}
 function render(){
  document.getElementById("nickLabel").textContent=store.nick||"ゲスト";
@@ -117,10 +216,20 @@ ${CAT_ORDER.map(c=>`<button class="chip" onclick="start('cat','${c}')">${CAT_ICO
 <div class="profilebox"><input id="nickInput" maxlength="12" value="${esc(store.nick)}" placeholder="ニックネーム"><button class="btn primary" onclick="setNick()">保存</button></div>
 <div style="height:12px"></div><div class="section-title">最近の成績</div>
 ${store.history.length?store.history.slice(0,6).map((h,i)=>`<div class="rankrow"><div class="ranknum">${i+1}</div><div class="rankname">${esc(h.nick||"ゲスト")}<small style="display:block;color:var(--muted)">${new Date(h.date).toLocaleDateString("ja-JP")} · ${h.score}/${h.total}</small></div><div class="rankrate">${h.pct}%</div></div>`).join(""):`<div class="empty">まだ記録がありません。</div>`}
-<div class="actionbar" style="margin-top:12px"><button class="btn ghost" onclick="resetStats()">成績をリセット</button></div></section>`
+<div class="actionbar" style="margin-top:12px"><button class="btn ghost" onclick="resetStats()">成績をリセット</button></div></section>
+<section class="panel"><div class="section-title">オンラインランキング</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:10px">接続状態：${esc(cloudStatus)}</div>
+<div style="font-size:12px;margin-bottom:8px">あなたの友達コード： <b style="letter-spacing:.12em">${esc(myFriendCode||"接続後に発行")}</b></div>
+<div class="actionbar" style="margin-bottom:12px">
+<button class="btn primary" onclick="showRanking('global')">総合ランキング</button>
+<button class="btn" onclick="showRanking('friends')">友達ランキング</button>
+</div>
+<div class="profilebox"><input id="friendCodeInput" maxlength="12" placeholder="友達のコード"><button class="btn" onclick="addFriend()">友達追加</button></div>
+<div id="rankingArea"><div class="empty">ランキングを表示するには上のボタンを押してください。</div></div>
+</section>` 
 }
 function renderQuiz(el){
- const q=state.questions[state.idx];state.opts=makeOptions(q);
+ const q=state.questions[state.idx];if(!state.opts||state.opts.length!==4)state.opts=makeOptions(q);
  const pct=Math.round(state.idx/state.questions.length*100);
  el.innerHTML=`<div class="quiz-head"><button class="back" onclick="home()">‹</button><div class="prog"><div class="progrow"><span>${state.mode==="review"?"間違い復習":state.mode==="cat"?"ジャンル演習":"古文315"}</span><span>${state.idx+1} / ${state.questions.length}</span></div><div class="bar"><i style="width:${Math.max(4,pct)}%"></i></div></div></div>
 <section class="qcard"><span class="badge">${esc(q.cat)} · No.${q.id}</span>
@@ -138,6 +247,7 @@ function renderResult(el){
 <div class="actionbar" style="justify-content:center;margin-top:16px"><button class="btn primary" onclick="start('random')">もう一度ランダム20</button>${store.wrong.length?`<button class="btn" onclick="start('review')">間違いを復習 (${store.wrong.length})</button>`:""}<button class="btn ghost" onclick="home()">ホームへ</button></div></section>
 <section class="panel"><div class="section-title">今回のポイント</div><div class="empty">${store.wrong.length?`間違いストックは現在 <b>${store.wrong.length}問</b>。復習モードではこの問題だけをランダム出題します。`:"今回の範囲は全問正解！間違いストックは空です。"}</div></section>`
 }
-render()
+render();
+initCloud();
 </script>
 </body></html>
